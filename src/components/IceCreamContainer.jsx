@@ -1,0 +1,17 @@
+import React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { buyIceCream} from "../redux/iceCream/iceCreamActions";
+
+function IceCreamContainer() {
+  const numOfIceCreams = useSelector((state) => state.iceCream.numOfIceCreams);
+  const dispatch = useDispatch();
+
+  return (
+    <div>
+      <h2>Num of Icecreams: {numOfIceCreams}</h2>
+      <button onClick={() => dispatch(buyIceCream())}>Buy Icecream</button>
+    </div>
+  );
+}
+
+export default IceCreamContainer;
